@@ -1,0 +1,16 @@
+name: Question
+description: Ask about the design challenge, a case, or the schemas
+title: "Question: "
+labels: ["question"]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Case ID or schema section
+      description: For example A10, or "structures schema, design_constraints". Leave blank for a general question.
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+    validations:
+      required: true

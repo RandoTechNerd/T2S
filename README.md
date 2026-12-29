@@ -30,6 +30,7 @@ Open standards, schemas and datasets that promote interoperability between engin
 ## Contributing
 
 - **Design challenge:** submit a design through the **Submission** issue form. See the [challenge README](challenges/text-to-structure/).
+- **Questions:** open an issue with the **Question** form.
 - **Schemas:** to propose a change, open an issue. We are not taking pull requests for the schemas at this time.
 - To take part in other ways, reach out to Ryan McClelland on [LinkedIn](https://www.linkedin.com/in/ryan-mcclelland-7b00184) or post with the hashtag [#Text2Spaceship](https://linkedin.com/search/results/all/?keywords=%23text2spaceship).
 
@@ -37,4 +38,4 @@ Open standards, schemas and datasets that promote interoperability between engin
 
 ## License and citation
 
-The schemas, documentation and assets are released under the Apache License 2.0 (see [LICENSE](LICENSE)). The Text-to-Structure Design Challenge dataset in `challenges/text-to-structure/` is released under CC0 1.0 (see [its LICENSE](challenges/text-to-structure/LICENSE)). To cite the dataset, use [CITATION.cff](CITATION.cff).
+The schemas, documentation and assets are released under the Apache License 2.0 (see [LICENSE](LICENSE)). The Text-to-Structure Design Challenge dataset in `challenges/text-to-structure/` is released under CC0 1.0 (see [its LICENSE](challenges/text-to-structure/LICENSE)). To cite the dataset, use [CITATION.cff](CITATION.cff). To cite a schema, cite this repository and the schema version. [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.

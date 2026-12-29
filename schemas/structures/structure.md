@@ -1,6 +1,6 @@
 # Text-to-Structure Problem Format
 
-**Version:** v0.53
+**Version:** v0.54
 
 **Authors:** Ryan McClelland, NASA Goddard Space Flight Center; Matthew Vaerewyck, MRI Technologies; Michael Biskach, MRI Technologies; Nathan Wagenhoffer, Element 84
 
@@ -12,7 +12,8 @@ This JSON format defines a structural design problem for a bracket: the fastener
 
 ```json
 {
-  "bracket_id": "A15",
+  "schema_version": "0.54",
+  "bracket_id": "EXAMPLE",
   "project_name": "",
   "project_desc": "",
   "geometry": {
@@ -91,7 +92,7 @@ This JSON format defines a structural design problem for a bracket: the fastener
 }
 ```
 
-`bracket_id`, `project_name`, `material` and `geometry` are required. Everything else is optional.
+`bracket_id`, `project_name`, `material` and `geometry` are required. Everything else is optional. `schema_version` is recommended (§5).
 
 ### 2.1 Geometry
 
@@ -171,7 +172,30 @@ Both forms accept an optional `property_reference`: where the property values ca
 }
 ```
 
-Commonly used names include "Aluminum 6061-T6", "Aerospace-Grade Aluminum 7075-T6", "Titanium Alloy (Ti-6Al-4V)", "Titanium Beta-C", "Inconel 718", "Stainless Steel 316L", "Maraging Steel", "Magnesium Alloy (AZ31B)" and "Copper Beryllium". The list is not exhaustive and is not a constraint. A named material leaves the property values to the tool that reads the file, so use a custom material when results must be comparable across tools.
+The following names are commonly used. The list is not exhaustive and is not a constraint:
+
+- "Aluminum 6061-T6"
+- "Titanium Alloy (Ti-6Al-4V)"
+- "Inconel 718"
+- "Stainless Steel 316L"
+- "Magnesium Alloy (AZ31B)"
+- "Copper Beryllium"
+- "Nickel 200"
+- "High-Strength Low-Alloy Steel"
+- "Armor Plate Steel (MIL-A-12560)"
+- "Maraging Steel"
+- "D6AC Steel"
+- "Titanium Beta-C"
+- "Aerospace-Grade Aluminum 7075-T6"
+- "Copper Alloy C10100"
+- "Tungsten Heavy Alloy"
+- "Aluminum Bronze"
+- "Magnesium AZ91D"
+- "Silicon Carbide"
+- "Alumina"
+- "Glass Fiber"
+
+A named material leaves the property values to the tool that reads the file, so use a custom material when results must be comparable across tools.
 
 **Custom isotropic material**: defined by its properties.
 
@@ -249,10 +273,6 @@ jsonschema.validate(instance=problem, schema=schema)
 
 Small value objects (`Point3D`, `Vector3D`, `ConePoint`, `BoltSpec`, the custom material) and `design_constraints` are **strict**: they reject unknown keys, so a typo such as `lenght` fails validation instead of being ignored. The other containers (the problem itself, geometry, fasteners, loading interfaces, obstacles) stay open, so a tool can add fields without breaking other readers.
 
-## 5. Changes in v0.53
+## 5. Versions
 
-- `optimization_criteria` is now a single string, `minimize_mass` or `maximize_stiffness`. It was an object holding `natural_frequency` and `mass_limit (kg)`.
-- The frequency floor and the mass ceiling moved into `design_constraints` as `min_natural_frequency (Hz)` and `max_mass (kg)`. `design_constraints` is now closed.
-- `maximize_stiffness` requires `max_mass (kg)`.
-- `safety_factor` defaults to 1.5 (was 2.0); `manufacturing_method` defaults to `any` (was `CNC`).
-- `environmental_conditions` was removed. It was never used.
+A file states the version of this format it follows in `schema_version`. Each published version of [schema.json](schema.json) has its own address, tied to the release tag, so a file checked against one version keeps passing when a later version changes the rules. The [CHANGELOG](../../CHANGELOG.md) lists what changed in each version.

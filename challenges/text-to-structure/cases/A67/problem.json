@@ -1,5 +1,6 @@
 {
-  "bracket_id": "A41",
+  "schema_version": "0.54",
+  "bracket_id": "A67",
   "project_name": "",
   "project_desc": "",
   "geometry": {
@@ -8,125 +9,88 @@
         "type": "bolt",
         "name": "CF1",
         "location (mm)": {
-          "x": -25.172,
-          "y": 223.975,
-          "z": 0.0
+          "x": -160.697,
+          "y": -112.532,
+          "z": 0
         },
         "install_vector": {
           "x": 0,
           "y": 0,
           "z": -1
         },
-        "mount_type": "clearance",
+        "mount_type": "threaded",
         "bolt_spec": {
-          "size": "1/4",
-          "thread_pitch": 20
+          "size": "#4",
+          "thread_pitch": 40
         }
       },
       {
         "type": "bolt",
         "name": "CF2",
         "location (mm)": {
-          "x": -25.172,
-          "y": 79.195,
-          "z": 0.0
+          "x": -149.631,
+          "y": -101.467,
+          "z": 0
         },
         "install_vector": {
           "x": 0,
           "y": 0,
           "z": -1
         },
-        "mount_type": "clearance",
+        "mount_type": "threaded",
         "bolt_spec": {
-          "size": "1/4",
-          "thread_pitch": 20
-        }
-      },
-      {
-        "type": "bolt",
-        "name": "CF3",
-        "location (mm)": {
-          "x": 45.948,
-          "y": 151.585,
-          "z": 0.0
-        },
-        "install_vector": {
-          "x": 0,
-          "y": 0,
-          "z": -1
-        },
-        "mount_type": "clearance",
-        "bolt_spec": {
-          "size": "1/4",
-          "thread_pitch": 20
+          "size": "#4",
+          "thread_pitch": 40
         }
       }
     ],
     "loading_interfaces": [
       {
-        "load_mass (kg)": 0.68,
+        "load_name": "TopLoad",
+        "load_location (mm)": {
+          "x": -230.0,
+          "y": -10.0,
+          "z": -80.0
+        },
+        "load_mass (kg)": 2.0,
         "load_fasteners": [
           {
             "name": "ML1",
             "location (mm)": {
-              "x": 0,
-              "y": 110.008,
-              "z": 216.357
+              "x": -183.261,
+              "y": -65.202,
+              "z": -17.526
             },
             "install_vector": {
-              "x": 1,
+              "x": 0,
               "y": 0,
-              "z": 0
+              "z": -1
             },
             "mount_type": "clearance",
             "bolt_spec": {
-              "size": "1/4",
-              "thread_pitch": 20
+              "size": "#4",
+              "thread_pitch": 40
             }
           },
           {
             "name": "ML2",
             "location (mm)": {
-              "x": 0,
-              "y": 151.585,
-              "z": 340.856
+              "x": -171.882,
+              "y": -65.202,
+              "z": -17.526
             },
             "install_vector": {
-              "x": 1,
+              "x": 0,
               "y": 0,
-              "z": 0
+              "z": -1
             },
             "mount_type": "clearance",
             "bolt_spec": {
-              "size": "1/4",
-              "thread_pitch": 20
-            }
-          },
-          {
-            "name": "ML3",
-            "location (mm)": {
-              "x": 0,
-              "y": 193.162,
-              "z": 216.357
-            },
-            "install_vector": {
-              "x": 1,
-              "y": 0,
-              "z": 0
-            },
-            "mount_type": "clearance",
-            "bolt_spec": {
-              "size": "1/4",
-              "thread_pitch": 20
+              "size": "#4",
+              "thread_pitch": 40
             }
           }
-        ],
-        "load_name": "MainLoad",
-        "load_location (mm)": {
-          "x": 65.0,
-          "y": 151.585,
-          "z": 271.856
-        }
+        ]
       }
     ],
     "obstacles": [
@@ -145,13 +109,13 @@
     "yield_strength (MPa)": 276
   },
   "load_factors (g)": {
-    "x": 68.0,
-    "y": 68.0,
-    "z": 68.0
+    "x": 2.0,
+    "y": 2.0,
+    "z": 2.0
   },
   "design_constraints": {
     "safety_factor": 1.5,
-    "min_natural_frequency (Hz)": 140,
+    "min_natural_frequency (Hz)": 100,
     "manufacturing_method": "any"
   },
   "optimization_criteria": "minimize_mass",

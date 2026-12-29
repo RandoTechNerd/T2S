@@ -1,5 +1,6 @@
 {
-  "bracket_id": "A15",
+  "schema_version": "0.54",
+  "bracket_id": "A10",
   "project_name": "",
   "project_desc": "",
   "geometry": {
@@ -8,77 +9,96 @@
         "type": "bolt",
         "name": "CF1",
         "location (mm)": {
-          "x": 30.48,
-          "y": -114.023,
-          "z": -127.0
+          "x": 417.838,
+          "y": 586.007,
+          "z": 1966.822
         },
         "install_vector": {
           "x": 0,
-          "y": -1,
-          "z": 0
+          "y": 0,
+          "z": -1
         },
         "mount_type": "clearance",
         "bolt_spec": {
-          "size": "1/4",
-          "thread_pitch": 20
+          "size": "#8",
+          "thread_pitch": 32
         }
       },
       {
         "type": "bolt",
         "name": "CF2",
         "location (mm)": {
-          "x": 119.38,
-          "y": -114.023,
-          "z": -127.0
+          "x": 405.319,
+          "y": 605.463,
+          "z": 1966.822
         },
         "install_vector": {
           "x": 0,
-          "y": -1,
-          "z": 0
+          "y": 0,
+          "z": -1
         },
         "mount_type": "clearance",
         "bolt_spec": {
-          "size": "1/4",
-          "thread_pitch": 20
+          "size": "#8",
+          "thread_pitch": 32
         }
       },
       {
         "type": "bolt",
         "name": "CF3",
         "location (mm)": {
-          "x": 119.38,
-          "y": -114.023,
-          "z": -63.5
+          "x": 278.566,
+          "y": 605.463,
+          "z": 1966.822
         },
         "install_vector": {
           "x": 0,
-          "y": -1,
-          "z": 0
+          "y": 0,
+          "z": -1
         },
         "mount_type": "clearance",
         "bolt_spec": {
-          "size": "1/4",
-          "thread_pitch": 20
+          "size": "#8",
+          "thread_pitch": 32
+        }
+      },
+      {
+        "type": "bolt",
+        "name": "CF4",
+        "location (mm)": {
+          "x": 256.542,
+          "y": 583.191,
+          "z": 1966.822
+        },
+        "install_vector": {
+          "x": 0,
+          "y": 0,
+          "z": -1
+        },
+        "mount_type": "clearance",
+        "bolt_spec": {
+          "size": "#8",
+          "thread_pitch": 32
         }
       }
     ],
     "loading_interfaces": [
       {
-        "load_mass (kg)": 1.35,
+        "load_mass (kg)": 5.0,
         "load_fasteners": [
           {
             "name": "ML1",
             "location (mm)": {
-              "x": 100.422,
-              "y": 23.884,
-              "z": -77.789
+              "x": 281.943,
+              "y": 632.204,
+              "z": 1996.822
             },
             "install_vector": {
               "x": 0,
-              "y": 0,
-              "z": 1
+              "y": -1,
+              "z": 0
             },
-            "mount_type": "clearance",
+            "mount_type": "threaded",
             "bolt_spec": {
               "size": "1/4",
               "thread_pitch": 20
@@ -87,16 +107,16 @@
           {
             "name": "ML2",
             "location (mm)": {
-              "x": 75.022,
-              "y": 23.884,
-              "z": -77.789
+              "x": 281.943,
+              "y": 632.204,
+              "z": 2236.822
             },
             "install_vector": {
               "x": 0,
-              "y": 0,
-              "z": 1
+              "y": -1,
+              "z": 0
             },
-            "mount_type": "clearance",
+            "mount_type": "threaded",
             "bolt_spec": {
               "size": "1/4",
               "thread_pitch": 20
@@ -105,16 +125,16 @@
           {
             "name": "ML3",
             "location (mm)": {
-              "x": 100.422,
-              "y": -1.516,
-              "z": -77.789
+              "x": 401.943,
+              "y": 632.204,
+              "z": 2236.822
             },
             "install_vector": {
               "x": 0,
-              "y": 0,
-              "z": 1
+              "y": -1,
+              "z": 0
             },
-            "mount_type": "clearance",
+            "mount_type": "threaded",
             "bolt_spec": {
               "size": "1/4",
               "thread_pitch": 20
@@ -123,16 +143,16 @@
           {
             "name": "ML4",
             "location (mm)": {
-              "x": 75.022,
-              "y": -1.516,
-              "z": -77.789
+              "x": 401.943,
+              "y": 632.204,
+              "z": 1996.822
             },
             "install_vector": {
               "x": 0,
-              "y": 0,
-              "z": 1
+              "y": -1,
+              "z": 0
             },
-            "mount_type": "clearance",
+            "mount_type": "threaded",
             "bolt_spec": {
               "size": "1/4",
               "thread_pitch": 20
@@ -141,9 +161,9 @@
         ],
         "load_name": "MainLoad",
         "load_location (mm)": {
-          "x": 87.722,
-          "y": 11.184,
-          "z": -27.789
+          "x": 341.943,
+          "y": 632.204,
+          "z": 2116.822
         }
       }
     ],
@@ -163,19 +183,17 @@
     "yield_strength (MPa)": 276
   },
   "load_factors (g)": {
-    "x": 10.0,
-    "y": 3.0,
-    "z": 3.0
+    "x": 3.0,
+    "y": 0.0,
+    "z": 0.0
   },
   "design_constraints": {
     "safety_factor": 1.5,
     "min_natural_frequency (Hz)": 100,
-    "max_mass (kg)": 0.2,
     "manufacturing_method": "any"
   },
-  "optimization_criteria": "maximize_stiffness",
+  "optimization_criteria": "minimize_mass",
   "additional_notes": [
-    "Ensure compatibility with existing mounting interface",
     "Originally designed for CNC machining"
   ]
 }

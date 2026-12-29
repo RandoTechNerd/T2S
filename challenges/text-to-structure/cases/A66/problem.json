@@ -1,5 +1,6 @@
 {
-  "bracket_id": "A67",
+  "schema_version": "0.54",
+  "bracket_id": "A66",
   "project_name": "",
   "project_desc": "",
   "geometry": {
@@ -8,8 +9,8 @@
         "type": "bolt",
         "name": "CF1",
         "location (mm)": {
-          "x": -160.697,
-          "y": -112.532,
+          "x": -149.631,
+          "y": 49.122,
           "z": 0
         },
         "install_vector": {
@@ -27,8 +28,8 @@
         "type": "bolt",
         "name": "CF2",
         "location (mm)": {
-          "x": -149.631,
-          "y": -101.467,
+          "x": -160.697,
+          "y": 60.188,
           "z": 0
         },
         "install_vector": {
@@ -56,8 +57,8 @@
           {
             "name": "ML1",
             "location (mm)": {
-              "x": -183.261,
-              "y": -65.202,
+              "x": -171.882,
+              "y": 35.535,
               "z": -17.526
             },
             "install_vector": {
@@ -75,7 +76,7 @@
             "name": "ML2",
             "location (mm)": {
               "x": -171.882,
-              "y": -65.202,
+              "y": 46.914,
               "z": -17.526
             },
             "install_vector": {

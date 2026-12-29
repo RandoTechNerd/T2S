@@ -24,7 +24,7 @@ Design a bracket that meets the requirements, then go as far beyond them as you 
 
 | File | What it is |
 | :--- | :--- |
-| `schema_v0_53.json` | The full problem, in the [structures format](../../schemas/structures/structure.md): fixed fasteners, loading interfaces, load masses and their locations, material, load factors (g), design constraints, and the optimization objective. See [Case file fields](#case-file-fields). |
+| `problem.json` | The full problem, in the [structures format](../../schemas/structures/structure.md): fixed fasteners, loading interfaces, load masses and their locations, material, load factors (g), design constraints, and the optimization objective. See [Case file fields](#case-file-fields). |
 | `obstacles.step` | Keep-out geometry, in millimetres and in the same coordinate frame as the JSON. Present in every case except A29 and A46. See [Obstacles](#obstacles). |
 
 The JSON is the source of truth and is meant to be read on its own. This README only explains it. If the two ever disagree, the JSON wins; please open an issue so we can fix the README.
@@ -95,10 +95,11 @@ So that results are comparable across entries, use these conventions.
 
 ## Case file fields
 
-Each `schema_v0_53.json` follows the [Text-to-Structure problem format](../../schemas/structures/structure.md) and validates against its [JSON Schema](../../schemas/structures/schema.json). Notes specific to this challenge:
+Each `problem.json` follows the [Text-to-Structure problem format](../../schemas/structures/structure.md) and validates against its [JSON Schema](../../schemas/structures/schema.json). Notes specific to this challenge:
 
 | Field | In this challenge |
 | :--- | :--- |
+| `schema_version` | The version of the format the file follows. |
 | `bracket_id` | Case ID, matching the folder name. |
 | `project_name`, `project_desc` | Intentionally blank. |
 | `geometry.obstacles` | Names `obstacles.step` in every case that has one. |
@@ -142,7 +143,7 @@ The form asks for:
 
 | Field | Required |
 | :--- | :---: |
-| Case ID and dataset version (for example `A10`, `v0.53`) | ✅ |
+| Case ID and dataset version (for example `A10`, `v0.54`) | ✅ |
 | Geometry file (STEP preferred, STL accepted) | ✅ |
 | Mass (kg) | ✅ |
 | First natural frequency (Hz) | ✅ |
@@ -158,7 +159,7 @@ The form asks for:
 
 Experienced users can open a pull request instead, adding `challenges/text-to-structure/submissions/<case>/<team>/` with your files and a `results.json` in the format shown in [`submissions/README.md`](submissions/README.md).
 
-Questions: open an issue with the **question** label.
+Questions: open a new issue using the **Question** form.
 
 ---
 
