@@ -25,7 +25,7 @@ Design a bracket that meets the requirements, then go as far beyond them as you 
 | File | What it is |
 | :--- | :--- |
 | `schema_v0_52.json` | The full problem: fixed fasteners, loading interfaces, load masses and their locations, material, load factors (g), design constraints, and the optimization objective. See [Case file fields](#case-file-fields). |
-| `obstacles.step` | Keep-out geometry, in the same coordinate frame as the JSON. Present in every case except A29 and A46. See [Obstacles](#obstacles). |
+| `obstacles.step` | Keep-out geometry, in millimetres and in the same coordinate frame as the JSON. Present in every case except A29 and A46. See [Obstacles](#obstacles). |
 
 The JSON is the source of truth and is meant to be read on its own. This README only explains it. If the two ever disagree, the JSON wins; please open an issue so we can fix the README.
 
@@ -75,7 +75,7 @@ A frequency floor is a **floor, not a target**. In `minimize_mass` cases, exceed
 
 So that results are comparable across entries, use these conventions.
 
-- **Units:** millimetres, kilograms, and g for load factors, as named in the JSON keys. Each `obstacles.step` declares its own length unit in its header: millimetres in most cases, inches in A41 and A59. CAD tools convert on import, and the imported geometry lines up with the JSON millimetre coordinates.
+- **Units:** millimetres, kilograms, and g for load factors, as named in the JSON keys. Every `obstacles.step` is in millimetres, in the same coordinate frame as the JSON.
 - **Fixed interface:** the cylindrical faces of every `fixed_fasteners` hole are fixed in all degrees of freedom. The same boundary condition applies to the static and the modal analysis.
 - **Supported loads:** each loading interface is a point mass `load_mass (kg)` at `load_location (mm)`, rigidly tied to the hole faces of its `load_fasteners`.
 - **Load cases:** three separate static load cases, one per axis. Case x applies load mass × the x load factor along x, and likewise for y and z. M1 must pass in all three. A load case whose factor is 0 is skipped. The load factors also act on the bracket's own mass. Use g = 9.80665 m/s².
