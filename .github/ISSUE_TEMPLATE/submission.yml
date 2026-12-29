@@ -1,0 +1,116 @@
+name: Submission
+description: Submit a bracket design for one case
+title: "<Case>: <Institution>: <Lead author>"
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One case per issue. See the README for the requirements (M1 to M7) and the analysis conventions.
+  - type: input
+    id: case
+    attributes:
+      label: Case ID
+      placeholder: A10
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Dataset version
+      placeholder: v0.52
+    validations:
+      required: true
+  - type: textarea
+    id: geometry
+    attributes:
+      label: Geometry file
+      description: Attach a STEP (preferred) or STL file. Zip it if GitHub rejects the extension.
+    validations:
+      required: true
+  - type: input
+    id: mass
+    attributes:
+      label: Mass (kg)
+    validations:
+      required: true
+  - type: input
+    id: frequency
+    attributes:
+      label: First natural frequency (Hz)
+    validations:
+      required: true
+  - type: textarea
+    id: stress
+    attributes:
+      label: Max von Mises per load case (MPa)
+      placeholder: "x: 120\ny: 95\nz: 60"
+    validations:
+      required: true
+  - type: textarea
+    id: images
+    attributes:
+      label: Images of the design
+    validations:
+      required: true
+  - type: dropdown
+    id: manufacturing
+    attributes:
+      label: Manufacturing method
+      options:
+        - 3-axis milling
+        - 5-axis milling
+        - Additive manufacturing (state the process below)
+        - Casting
+        - Other (state below)
+    validations:
+      required: true
+  - type: input
+    id: manufacturing_detail
+    attributes:
+      label: Manufacturing detail
+      description: Process name for additive or other methods, for example LPBF.
+  - type: checkboxes
+    id: compliance
+    attributes:
+      label: Must-have compliance
+      options:
+        - label: M1 Strength
+        - label: M2 Frequency (or the case has no floor)
+        - label: M3 Mass (or the case has no mass limit)
+        - label: M4 Keep-outs
+        - label: M5 Interfaces
+        - label: M6 Material
+        - label: M7 Manufacturable
+  - type: textarea
+    id: assumptions
+    attributes:
+      label: Modeling assumptions
+      description: Solver, element type and size, boundary conditions, how loads were applied.
+    validations:
+      required: true
+  - type: dropdown
+    id: method
+    attributes:
+      label: Method category
+      options:
+        - Fully automated
+        - Human in the loop
+        - Generative design
+        - Manual CAD
+    validations:
+      required: true
+  - type: input
+    id: tool
+    attributes:
+      label: Tool or model used
+    validations:
+      required: true
+  - type: textarea
+    id: si_details
+    attributes:
+      label: Super Intelligence (SI) entries - prompt, number of attempts, human editing, time or cost
+  - type: textarea
+    id: extra_credit
+    attributes:
+      label: Extra-credit claims, with evidence
