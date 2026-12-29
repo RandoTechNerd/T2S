@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this dataset, please cite it as below."
 title: "Text-to-Structure Design Challenge"
 type: dataset
-version: "0.52"
+version: "0.53"
 date-released: "2026-12-29"
 license: CC0-1.0
 authors:

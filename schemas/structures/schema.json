@@ -1,0 +1,652 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/nasa/T2S/main/schemas/structures/schema.json",
+  "title": "Text-to-Structure design problem",
+  "description": "Version v0.53. Defines a structural design problem for a bracket: the fasteners that fix it, the items it carries, the keep-out volumes it must avoid, the material, the load factors, the design constraints and the optimization objective. See structure.md for the field-by-field specification.",
+  "type": "object",
+  "required": [
+    "bracket_id",
+    "project_name",
+    "material",
+    "geometry"
+  ],
+  "properties": {
+    "bracket_id": {
+      "title": "Bracket Id",
+      "type": "string"
+    },
+    "project_name": {
+      "title": "Project Name",
+      "type": "string"
+    },
+    "project_desc": {
+      "default": "",
+      "title": "Project Desc",
+      "type": "string"
+    },
+    "material": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "#/$defs/NamedMaterial"
+        },
+        {
+          "$ref": "#/$defs/CustomMaterial"
+        }
+      ],
+      "title": "Material"
+    },
+    "load_factors (g)": {
+      "$ref": "#/$defs/DesignLoadCase"
+    },
+    "geometry": {
+      "$ref": "#/$defs/GeometryInput"
+    },
+    "design_constraints": {
+      "$ref": "#/$defs/DesignConstraints"
+    },
+    "optimization_criteria": {
+      "$ref": "#/$defs/OptimizationCriteria"
+    },
+    "additional_notes": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      ],
+      "default": "",
+      "title": "Additional Notes"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "optimization_criteria": {
+            "const": "maximize_stiffness"
+          }
+        },
+        "required": [
+          "optimization_criteria"
+        ]
+      },
+      "then": {
+        "required": [
+          "design_constraints"
+        ],
+        "properties": {
+          "design_constraints": {
+            "required": [
+              "max_mass (kg)"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "BoltSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "size": {
+          "title": "Size",
+          "type": "string",
+          "description": "Fastener size, for example \"M4\", \"#6\" or \"1/4\"."
+        },
+        "thread_pitch": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Thread Pitch",
+          "description": "Thread pitch: threads per inch for inch sizes, millimetres for metric sizes."
+        }
+      },
+      "required": [
+        "size"
+      ],
+      "title": "BoltSpec",
+      "type": "object"
+    },
+    "BoxObstacle": {
+      "description": "Box-shaped keep-out volume.",
+      "allOf": [
+        {
+          "$ref": "#/$defs/Obstacle"
+        }
+      ],
+      "properties": {
+        "type": {
+          "const": "box",
+          "default": "box",
+          "title": "Type"
+        },
+        "center (mm)": {
+          "$ref": "#/$defs/Point3D"
+        },
+        "length (mm)": {
+          "$ref": "#/$defs/Millimeters"
+        },
+        "width (mm)": {
+          "$ref": "#/$defs/Millimeters"
+        },
+        "height (mm)": {
+          "$ref": "#/$defs/Millimeters"
+        },
+        "rx": {
+          "default": 0,
+          "title": "Rx",
+          "type": "number"
+        },
+        "ry": {
+          "default": 0,
+          "title": "Ry",
+          "type": "number"
+        },
+        "rz": {
+          "default": 0,
+          "title": "Rz",
+          "type": "number"
+        }
+      },
+      "required": [
+        "center (mm)",
+        "length (mm)",
+        "width (mm)",
+        "height (mm)"
+      ],
+      "title": "BoxObstacle",
+      "type": "object"
+    },
+    "ConeObstacle": {
+      "description": "Conical (or cylindrical, when radii are equal) keep-out volume.",
+      "allOf": [
+        {
+          "$ref": "#/$defs/Obstacle"
+        }
+      ],
+      "properties": {
+        "type": {
+          "const": "cone",
+          "default": "cone",
+          "title": "Type"
+        },
+        "start": {
+          "$ref": "#/$defs/ConePoint"
+        },
+        "end": {
+          "$ref": "#/$defs/ConePoint"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "ConeObstacle",
+      "type": "object"
+    },
+    "ConePoint": {
+      "additionalProperties": false,
+      "description": "One end of a cone/cylinder: a location and its radius.",
+      "properties": {
+        "location (mm)": {
+          "$ref": "#/$defs/Point3D"
+        },
+        "radius (mm)": {
+          "$ref": "#/$defs/Millimeters"
+        }
+      },
+      "required": [
+        "location (mm)",
+        "radius (mm)"
+      ],
+      "title": "ConePoint",
+      "type": "object"
+    },
+    "CustomMaterial": {
+      "additionalProperties": false,
+      "description": "Isotropic material defined by its physical properties, as an alternative to a named material. Thermal properties are optional. Supplying `property_reference` is optional but recommended.",
+      "properties": {
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "property_reference": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Source of the property values (e.g. handbook edition and table, vendor datasheet, or test report), including the statistical basis where applicable. Optional but recommended.",
+          "title": "Property Reference"
+        },
+        "modulus_of_elasticity (MPa)": {
+          "type": "number"
+        },
+        "poisson_ratio": {
+          "type": "number"
+        },
+        "density (kg/m^3)": {
+          "type": "number"
+        },
+        "yield_strength (MPa)": {
+          "type": "number"
+        },
+        "cte (1/K)": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cte (1/K)"
+        },
+        "reference_temperature (K)": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference Temperature (K)"
+        },
+        "thermal_conductivity (W/m-K)": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Thermal Conductivity (W/m-K)"
+        }
+      },
+      "required": [
+        "modulus_of_elasticity (MPa)",
+        "poisson_ratio",
+        "density (kg/m^3)",
+        "yield_strength (MPa)"
+      ],
+      "title": "CustomMaterial",
+      "type": "object"
+    },
+    "DesignConstraints": {
+      "title": "DesignConstraints",
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Requirements every design must meet. Closed: an unknown key fails validation, so a misspelled limit cannot be silently ignored.",
+      "properties": {
+        "safety_factor": {
+          "title": "Safety Factor",
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 1.5,
+          "description": "Factor on yield. The design passes strength when max von Mises stress x safety_factor < yield strength, in every load case."
+        },
+        "min_natural_frequency (Hz)": {
+          "title": "Minimum Natural Frequency (Hz)",
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Floor on the first natural frequency, in Hz. Omit for no floor."
+        },
+        "max_mass (kg)": {
+          "title": "Maximum Mass (kg)",
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Ceiling on the bracket mass, in kg. Omit for no ceiling. Required when the objective is maximize_stiffness."
+        },
+        "manufacturing_method": {
+          "title": "Manufacturing Method",
+          "type": "string",
+          "default": "any",
+          "description": "Required manufacturing method, or \"any\" to leave the method to the designer."
+        }
+      }
+    },
+    "DesignLoadCase": {
+      "description": "Quasi-static design load factors along each axis, in g. Give a number per axis, or \"MAC\" to have the value derived from the Mass-Acceleration Curve for the supported mass. \"MAC\" is also the default when an axis is omitted. A value of 0 means a zero load factor along that axis and is NOT the same as \"MAC\".",
+      "properties": {
+        "x": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LoadFactor"
+            },
+            {
+              "const": "MAC"
+            }
+          ],
+          "default": "MAC",
+          "title": "X"
+        },
+        "y": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LoadFactor"
+            },
+            {
+              "const": "MAC"
+            }
+          ],
+          "default": "MAC",
+          "title": "Y"
+        },
+        "z": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LoadFactor"
+            },
+            {
+              "const": "MAC"
+            }
+          ],
+          "default": "MAC",
+          "title": "Z"
+        }
+      },
+      "title": "DesignLoadCase",
+      "type": "object"
+    },
+    "FastenerInput": {
+      "description": "A fastener: where it enters the bracket, its axis, how it mounts and its size.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/FastenerType",
+          "default": "bolt"
+        },
+        "location (mm)": {
+          "$ref": "#/$defs/Point3D"
+        },
+        "install_vector": {
+          "$ref": "#/$defs/Vector3D",
+          "description": "Direction in which the fastener is installed, running from the head toward the threaded end. Normalized on input, so only the direction is significant."
+        },
+        "mount_type": {
+          "$ref": "#/$defs/MountType"
+        },
+        "bolt_spec": {
+          "$ref": "#/$defs/BoltSpec"
+        }
+      },
+      "required": [
+        "name",
+        "location (mm)",
+        "install_vector",
+        "mount_type",
+        "bolt_spec"
+      ],
+      "title": "FastenerInput",
+      "type": "object"
+    },
+    "FastenerType": {
+      "enum": [
+        "bolt",
+        "insert",
+        "screw"
+      ],
+      "title": "FastenerType",
+      "type": "string"
+    },
+    "GeometryInput": {
+      "description": "All geometry, in one shared right-handed Cartesian frame, in millimetres.",
+      "properties": {
+        "fixed_fasteners": {
+          "description": "Fasteners that attach the bracket to the supporting structure. These form the fixed (fully constrained) boundary condition for the analysis.",
+          "items": {
+            "$ref": "#/$defs/FastenerInput"
+          },
+          "title": "Fixed Fasteners",
+          "type": "array"
+        },
+        "loading_interfaces": {
+          "items": {
+            "$ref": "#/$defs/RawLoadInterfaceInput"
+          },
+          "title": "Loading Interfaces",
+          "type": "array",
+          "description": "Items the bracket carries, each a point mass attached through its own fasteners."
+        },
+        "obstacles": {
+          "default": [],
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/BoxObstacle"
+              },
+              {
+                "$ref": "#/$defs/ConeObstacle"
+              },
+              {
+                "$ref": "#/$defs/StepObstacle"
+              }
+            ]
+          },
+          "title": "Obstacles",
+          "type": "array",
+          "description": "Keep-out volumes the bracket must not enter. Omit or leave empty when there are none."
+        }
+      },
+      "title": "GeometryInput",
+      "type": "object"
+    },
+    "LoadFactor": {
+      "type": "number"
+    },
+    "MassKG": {
+      "type": "number"
+    },
+    "Millimeters": {
+      "type": "number"
+    },
+    "MountType": {
+      "enum": [
+        "clearance",
+        "threaded"
+      ],
+      "title": "MountType",
+      "type": "string"
+    },
+    "NamedMaterial": {
+      "additionalProperties": false,
+      "description": "A material identified by name, optionally carrying a reference for the source of its property values. Use this form instead of a bare string when supplying `property_reference`.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "property_reference": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Source of the property values (e.g. handbook edition and table, vendor datasheet, or test report), including the statistical basis where applicable. Optional but recommended.",
+          "title": "Property Reference"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "NamedMaterial",
+      "type": "object"
+    },
+    "Obstacle": {
+      "description": "Common fields shared by every keep-out volume. Concrete obstacle types extend this base and set a discriminating `type` const. `name` is an optional human label and is not parsed.",
+      "properties": {
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "Obstacle",
+      "type": "object"
+    },
+    "OptimizationCriteria": {
+      "title": "OptimizationCriteria",
+      "type": "string",
+      "enum": [
+        "minimize_mass",
+        "maximize_stiffness"
+      ],
+      "default": "minimize_mass",
+      "description": "The single objective used to rank designs that meet every constraint. minimize_mass: lower mass is better. maximize_stiffness: higher first natural frequency is better, with mass at or under design_constraints.max_mass (kg)."
+    },
+    "Point3D": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "$ref": "#/$defs/Millimeters"
+        },
+        "y": {
+          "$ref": "#/$defs/Millimeters"
+        },
+        "z": {
+          "$ref": "#/$defs/Millimeters"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "title": "Point3D",
+      "type": "object"
+    },
+    "RawLoadInterfaceInput": {
+      "description": "One supported item: its mass, its center of gravity and the fasteners that attach it to the bracket.",
+      "properties": {
+        "load_name": {
+          "title": "Load Name",
+          "type": "string"
+        },
+        "load_location (mm)": {
+          "$ref": "#/$defs/Point3D"
+        },
+        "load_mass (kg)": {
+          "$ref": "#/$defs/MassKG"
+        },
+        "load_fasteners": {
+          "items": {
+            "$ref": "#/$defs/FastenerInput"
+          },
+          "title": "Load Fasteners",
+          "type": "array"
+        }
+      },
+      "required": [
+        "load_name",
+        "load_location (mm)",
+        "load_mass (kg)",
+        "load_fasteners"
+      ],
+      "title": "RawLoadInterfaceInput",
+      "type": "object"
+    },
+    "StepObstacle": {
+      "description": "Keep-out volume imported from a STEP file supplied with the case. The geometry must already be in the shared coordinate frame and in millimetres; no placement transform is applied to it.",
+      "allOf": [
+        {
+          "$ref": "#/$defs/Obstacle"
+        }
+      ],
+      "properties": {
+        "type": {
+          "const": "step",
+          "default": "step",
+          "title": "Type"
+        },
+        "file": {
+          "description": "Name of the STEP file supplied with the case, for example \"obstacles.step\". Must be a bare file name with a .step or .stp extension; directory paths are not permitted.",
+          "pattern": "^[^/\\\\]+\\.([Ss][Tt][Ee][Pp]|[Ss][Tt][Pp])$",
+          "title": "File",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "file"
+      ],
+      "title": "StepObstacle",
+      "type": "object"
+    },
+    "Vector3D": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "title": "Y",
+          "type": "number"
+        },
+        "z": {
+          "title": "Z",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "title": "Vector3D",
+      "type": "object"
+    }
+  }
+}

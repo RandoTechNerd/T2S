@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        One case per issue. See the README for the requirements (M1 to M7) and the analysis conventions.
+        One case per issue. See the [challenge README](https://github.com/nasa/T2S/tree/main/challenges/text-to-structure) for the requirements (M1 to M7) and the analysis conventions.
   - type: input
     id: case
     attributes:
@@ -18,7 +18,7 @@ body:
     id: version
     attributes:
       label: Dataset version
-      placeholder: v0.52
+      placeholder: v0.53
     validations:
       required: true
   - type: textarea

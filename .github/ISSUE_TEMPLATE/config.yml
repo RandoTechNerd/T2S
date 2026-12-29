@@ -1,1 +1,5 @@
 blank_issues_enabled: true
+contact_links:
+  - name: Text-to-Structure Design Challenge rules
+    url: https://github.com/nasa/T2S/tree/main/challenges/text-to-structure
+    about: Requirements, analysis conventions and the case table.
