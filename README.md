@@ -1,22 +1,24 @@
-# NASA's Text-to-Spaceship Standards
+# NASA Text-to-Spaceship
 
 <p align="center"><img src="assets/NASA_logo.svg" alt="NASA logo"></p>
 
-**Summary:** This repository holds open standards, documents, datasets and assets for the NASA Text-to-Spaceship effort.
+**Summary:** This repository holds the open standards, documents, datasets and assets of the NASA Text-to-Spaceship effort.
+
+**Status:** Early release (v0.x). Formats may change between versions; see the [CHANGELOG](CHANGELOG.md).
 
 ## What is Text-to-Spaceship?
 
-**The Text-to-Spaceship vision:** use Super Intelligence (SI) and computational design and analysis tools to accelerate time-to-science, and to give scientists and engineers working on science mission concepts new and enabling capabilities.
+**The Text-to-Spaceship vision:** a mission starts as written requirements, and Super Intelligence (SI) systems, working with computational design and analysis tools, turn those words into designs, analyses and documents, from a single part up to a whole spacecraft. The goal is to accelerate time-to-science: cut mission development time by more than an order of magnitude, give scientists and engineers new and enabling capabilities, and find designs that outperform what human intuition alone would reach.
 
-Originally envisioned by Ryan McClelland and Matthew Vaerewyck at NASA Goddard Space Flight Center, Text-to-Spaceship is a call to industry and the public at large to support standards and data exchange formats around the Text-to-Spaceship vision.
+It grew out of Evolved Structures at NASA Goddard Space Flight Center, where generative design produces spacecraft brackets and optical benches in hours instead of weeks. Text-to-Structure takes the next step: plain-language requirements in, a manufacturable, analyzed part out. Text-to-Spaceship extends that from components to subsystems such as structures, circuits and optics, and on to complete missions.
 
-For more on the Text-to-Spaceship vision:
+Text-to-Spaceship was originally envisioned by Ryan McClelland at NASA Goddard Space Flight Center.
 
-[YouTube: Ryan McClelland NASA "From Text to Spaceship: Advancing AI in Aerospace" at CDFAM NYC 2024](https://youtu.be/DV_DVw0UIF0)
+## Why open standards and datasets?
 
-[YouTube: 2025 NASA Small Business Innovation Research (SBIR) Ignite Ask Me Anything (AMA)](https://youtu.be/0pYiw5Q2-xQ&t=622)
+No single team or tool will build all of this. Shared formats let any tool, from any company, university or NASA team, read the same problem and compare answers. Public datasets let everyone measure progress on the same real problems. This repository holds both, and it is a call to industry and the public at large to adopt, test and extend them.
 
-[YouTube: How to Deploy AI Agents in Engineering Teams to Build a Scalable Competitive Advantage](https://youtu.be/CGAON6B-Szw?t=786)
+For more on the Text-to-Spaceship vision: [YouTube: "Text To Spaceship: Accelerating Mission Development With AI at NASA", Ryan McClelland, CDFAM 2026](https://youtu.be/j_JOKHVwrJo)
 
 ## What is in this repository?
 
