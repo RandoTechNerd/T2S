@@ -5,7 +5,7 @@ Verified submissions go here as `submissions/<case>/<team>/`, with the design fi
 ```json
 {
   "case": "A10",
-  "dataset_version": "v0.54",
+  "dataset_version": "v0.55",
   "team": "The University: R. Name",
   "geometry_file": "design.step",
   "mass (kg)": 0.0,

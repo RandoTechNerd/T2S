@@ -2,9 +2,11 @@
 
 An open benchmark of spacecraft bracket design problems, for **Super Intelligence (SI) systems and human designers alike**.
 
-Each case is a real bracket problem: where it bolts on, what it carries, what it must avoid, and what "good" means.
+The cases are real NASA bracket applications from Evolved Structures, NASA Goddard Space Flight Center's work on generatively designed structures. They are not artificial problems built to stress optimization algorithms. Each case defines the bracket's interfaces, the components it carries, the volumes it must stay out of, the loads and stiffness it must meet, and how designs are ranked.
 
-Design a bracket that meets the requirements, then go as far beyond them as you can.
+**Meet the requirements, then maximize performance.** Each case ranks designs on one metric, set by its objective: lowest mass, or highest first natural frequency within the mass limit.
+
+**This is the first set.** These 18 cases are simpler applications from a database of more than 70. Later releases will add more, including more complex interfaces and applications with thermal conductance constraints.
 
 **Open ended:** no deadline, no prizes, no winners. Verified results go on a per-case leaderboard.
 
@@ -24,7 +26,7 @@ Design a bracket that meets the requirements, then go as far beyond them as you 
 
 | File | What it is |
 | :--- | :--- |
-| `problem.json` | The full problem, in the [structures format](../../schemas/structures/structure.md): fixed fasteners, loading interfaces, load masses and their locations, material, load factors (g), design constraints, and the optimization objective. See [Case file fields](#case-file-fields). |
+| `problem.json` | The full problem, in the [structures format](../../schemas/structures/structure.md): fixed fasteners, loading interfaces (the components the bracket carries, with their masses and centers of gravity), material, load factors (g), design constraints, and the optimization objective. See [Case file fields](#case-file-fields). |
 | `obstacles.step` | Keep-out geometry, in millimetres and in the same coordinate frame as the JSON. Present in every case except A29 and A46. See [Obstacles](#obstacles). |
 
 The JSON is the source of truth and is meant to be read on its own. This README only explains it. If the two ever disagree, the JSON wins; please open an issue so we can fix the README.
@@ -77,10 +79,10 @@ So that results are comparable across entries, use these conventions.
 
 - **Units:** millimetres, kilograms, and g for load factors, as named in the JSON keys. Every `obstacles.step` is in millimetres, in the same coordinate frame as the JSON.
 - **Fixed interface:** the cylindrical faces of every `fixed_fasteners` hole are fixed in all degrees of freedom. The same boundary condition applies to the static and the modal analysis.
-- **Supported loads:** each loading interface is a point mass `load_mass (kg)` at `load_location (mm)`, rigidly tied to the hole faces of its `load_fasteners`.
-- **Load cases:** three separate static load cases, one per axis. Case x applies load mass × the x load factor along x, and likewise for y and z. M1 must pass in all three. A load case whose factor is 0 is skipped. The load factors also act on the bracket's own mass. Use g = 9.80665 m/s².
-- **Modal analysis:** fixed hole faces as above, with the load masses included as point masses.
-- **Mass:** all bracket material, including bosses and pads around fastener holes. The load masses and the fastener hardware are excluded.
+- **Supported loads:** each loading interface is a point mass `load_mass (kg)` at `load_location (mm)`, connected to the hole faces of its `load_fasteners` by a load-distributing connection that adds no stiffness: an **RBE3** in Nastran or OptiStruct, a distributing coupling in Abaqus or CalculiX, or a deformable remote point in Ansys. **Do not use a rigid connection** (RBE2, kinematic coupling, rigid remote point), which ties the fasteners together and artificially stiffens the bracket. The same connection applies to the static and the modal analysis.
+- **Load cases:** three separate static load cases, one per axis. Case x applies each component mass × the x load factor along x, and likewise for y and z. M1 must pass in all three. A load case whose factor is 0 is skipped. The load factors also act on the bracket's own mass. Use g = 9.80665 m/s².
+- **Modal analysis:** the same fixed hole faces and load connections, with the point masses included.
+- **Mass:** all bracket material, including bosses and pads around fastener holes. The component masses and the fastener hardware are excluded.
 - **Material properties:** use the values in each case's `material` block (modulus, Poisson's ratio, density, yield strength), so that every entry and the verification compute margins and frequencies the same way.
 
 ---
@@ -88,7 +90,7 @@ So that results are comparable across entries, use these conventions.
 ## Obstacles
 
 - Every keep-out is an obstacle in `obstacles.step`, which the case JSON names under `geometry.obstacles`. This includes clear apertures and fields of view. Anything outside the obstacles is open design space.
-- The obstacles also model the supported items and the surfaces the bracket mounts to, so fastener locations sit on obstacle faces. Material may touch an obstacle but not enter it.
+- The obstacles also model the supported components and the surfaces the bracket mounts to, so fastener locations sit on obstacle faces. Material may touch an obstacle but not enter it.
 - A case with no `obstacles.step` (A29, A46) has no keep-outs.
 
 ---
@@ -112,26 +114,30 @@ Each `problem.json` follows the [Text-to-Structure problem format](../../schemas
 
 ## The cases
 
-| Case | Objective | Must-have constraints | Notes |
-| :--- | :--- | :--- | :--- |
-| A10 | `minimize_mass` | SF 1.5, f₁ ≥ 100 Hz | |
-| A15 | `maximize_stiffness` | SF 1.5, f₁ ≥ 100 Hz, mass ≤ 0.2 kg | |
-| A19 | `minimize_mass` | SF 1.5 | |
-| A20 | `minimize_mass` | SF 1.5, f₁ ≥ 50 Hz | Large support carrying 93.6 kg |
-| A22 | `minimize_mass` | SF 1.5, f₁ ≥ 100 Hz | Load factor 69 g on each axis |
-| A29 | `minimize_mass` | SF 1.5, f₁ ≥ 100 Hz | Card mount. Load factor 68 g on each axis. No obstacles file. |
-| A36 | `maximize_stiffness` | SF 1.5, f₁ ≥ 100 Hz, mass ≤ 0.14 kg | |
-| A39 | `minimize_mass` | SF 1.5 | |
-| A41 | `minimize_mass` | SF 1.5, f₁ ≥ 140 Hz | |
-| A44 | `minimize_mass` | SF 1.5, f₁ ≥ 150 Hz | |
-| A46 | `minimize_mass` | SF 1.5, f₁ ≥ 100 Hz | No obstacles file |
-| A55 | `minimize_mass` | SF 1.5 | Load factors 2 g / 2 g / 9 g (x / y / z) |
-| A58 | `minimize_mass` | SF 1.5, f₁ ≥ 100 Hz | |
-| A59 | `minimize_mass` | SF 1.5 | Ti-6Al-4V |
-| A65 | `minimize_mass` | SF 1.5, f₁ ≥ 100 Hz | Same obstacles as A66 and A67, different interfaces |
-| A66 | `minimize_mass` | SF 1.5, f₁ ≥ 100 Hz | See A65 |
-| A67 | `minimize_mass` | SF 1.5, f₁ ≥ 100 Hz | See A65 |
-| A68 | `minimize_mass` | SF 1.5 | |
+Every case uses a safety factor of 1.5 on yield. A dash means the case has no frequency floor or no mass limit.
+
+| Case | Objective | f₁ floor | Mass limit | Material | Components (total mass) | Load factors x / y / z (g) | Fixed fasteners | Obstacles |
+| :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: |
+| A10 | `minimize_mass` | 100 Hz | - | Al 6061-T6 | 1 (5 kg) | 3 / 0 / 0 | 4 | yes |
+| A15 | `maximize_stiffness` | 100 Hz | 0.2 kg | Al 6061-T6 | 1 (1.35 kg) | 10 / 3 / 3 | 3 | yes |
+| A19 | `minimize_mass` | - | - | Al 6061-T6 | 2 (24.1 kg) | 29 / 9 / -18 | 6 | yes |
+| A20 | `minimize_mass` | 50 Hz | - | Al 6061-T6 | 1 (93.6 kg) | 17.5 / 17.5 / 17.5 | 8 | yes |
+| A22 | `minimize_mass` | 100 Hz | - | Al 6061-T6 | 2 (1 kg) | 69 / 69 / 69 | 4 | yes |
+| A29 | `minimize_mass` | 100 Hz | - | Al 6061-T6 | 1 (0.269 kg) | 68 / 68 / 68 | 4 | none |
+| A36 | `maximize_stiffness` | 100 Hz | 0.14 kg | Al 6061-T6 | 3 (0.485 kg) | 68 / 68 / 68 | 4 | yes |
+| A39 | `minimize_mass` | - | - | Al 6061-T6 | 2 (0.1 kg) | 68 / 68 / 68 | 2 | yes |
+| A41 | `minimize_mass` | 140 Hz | - | Al 6061-T6 | 1 (0.68 kg) | 68 / 68 / 68 | 3 | yes |
+| A44 | `minimize_mass` | 150 Hz | - | Al 6061-T6 | 3 (0.225 kg) | 68 / 68 / 68 | 3 | yes |
+| A46 | `minimize_mass` | 100 Hz | - | Al 6061-T6 | 1 (2.8 kg) | -49 / -49 / -49 | 4 | none |
+| A55 | `minimize_mass` | - | - | Al 6061-T6 | 1 (6.804 kg) | 2 / 2 / 9 | 4 | yes |
+| A58 | `minimize_mass` | 100 Hz | - | Al 6061-T6 | 2 (0.41 kg) | 4.2 / 5.6 / 4.2 | 3 | yes |
+| A59 | `minimize_mass` | - | - | Ti-6Al-4V | 1 (0.322 kg) | 63.725 / 63.725 / 63.725 | 6 | yes |
+| A65 | `minimize_mass` | 100 Hz | - | Al 6061-T6 | 1 (2 kg) | 2 / 2 / 2 | 2 | yes |
+| A66 | `minimize_mass` | 100 Hz | - | Al 6061-T6 | 1 (2 kg) | 2 / 2 / 2 | 2 | yes |
+| A67 | `minimize_mass` | 100 Hz | - | Al 6061-T6 | 1 (2 kg) | 2 / 2 / 2 | 2 | yes |
+| A68 | `minimize_mass` | - | - | Al 6061-T6 | 1 (1 kg) | 10.2 / 10.2 / 10.2 | 4 | yes |
+
+A65, A66 and A67 share the same obstacles, with different fastener layouts.
 
 ---
 
@@ -143,8 +149,8 @@ The form asks for:
 
 | Field | Required |
 | :--- | :---: |
-| Case ID and dataset version (for example `A10`, `v0.54`) | ✅ |
-| Geometry file (STEP preferred, STL accepted) | ✅ |
+| Case ID and dataset version (for example `A10`, `v0.55`) | ✅ |
+| Geometry file (STEP) | ✅ |
 | Mass (kg) | ✅ |
 | First natural frequency (Hz) | ✅ |
 | Max von Mises per load case (MPa) | ✅ |

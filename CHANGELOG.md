@@ -2,6 +2,22 @@
 
 One version number covers the whole repository: the schemas and the Text-to-Structure Design Challenge dataset. Each version is a release tag.
 
+## v0.55 (2026-12-30)
+
+Challenge:
+
+- Analysis convention: each supported component connects to its fastener holes through a load-distributing connection that adds no stiffness (RBE3 or equivalent), not a rigid connection. Results computed with a rigid connection are not comparable.
+- Submissions must be STEP. Mesh files (STL, 3MF) are not accepted.
+- The case table lists the same facts for every case, generated from the case files.
+
+Schema (structures):
+
+- Wording only: the items a bracket carries are now called components. No rule changed.
+
+Repository:
+
+- Removed the NASA logo.
+
 ## v0.54 (2026-12-29)
 
 Schema (structures):

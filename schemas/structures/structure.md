@@ -1,18 +1,18 @@
 # Text-to-Structure Problem Format
 
-**Version:** v0.54
+**Version:** v0.55
 
 **Authors:** Ryan McClelland, NASA Goddard Space Flight Center; Matthew Vaerewyck, MRI Technologies; Michael Biskach, MRI Technologies; Nathan Wagenhoffer, Element 84
 
 ## 1. Overview
 
-This JSON format defines a structural design problem for a bracket: the fasteners that fix it, the items it carries, the volumes it must avoid, its material, the load factors, the design constraints it must meet, and the objective used to rank designs. [schema.json](schema.json) is the machine-checkable form of this specification.
+This JSON format defines a structural design problem for a bracket: the fasteners that fix it, the components it carries, the volumes it must avoid, its material, the load factors, the design constraints it must meet, and the objective used to rank designs. [schema.json](schema.json) is the machine-checkable form of this specification.
 
 ## 2. Structure
 
 ```json
 {
-  "schema_version": "0.54",
+  "schema_version": "0.55",
   "bracket_id": "EXAMPLE",
   "project_name": "",
   "project_desc": "",
@@ -119,12 +119,12 @@ The bolts that attach the bracket to its supporting structure. All of the loadin
 
 #### 2.1.3 Loading interfaces
 
-Each loading interface is one item the bracket carries.
+Each loading interface is one component the bracket carries.
 
 1. `load_name`: a label for reference only.
-2. `load_location (mm)`: the x, y, z location of the item's center of gravity.
-3. `load_mass (kg)`: the item's mass, carried through its `load_fasteners`.
-4. `load_fasteners`: the fasteners that attach the item to the bracket, with the same fields as a fixed fastener (§2.1.2).
+2. `load_location (mm)`: the x, y, z location of the component's center of gravity.
+3. `load_mass (kg)`: the component's mass, carried through its `load_fasteners`.
+4. `load_fasteners`: the fasteners that attach the component to the bracket, with the same fields as a fixed fastener (§2.1.2).
 
 #### 2.1.4 Obstacles
 

@@ -18,14 +18,14 @@ body:
     id: version
     attributes:
       label: Dataset version
-      placeholder: v0.54
+      placeholder: v0.55
     validations:
       required: true
   - type: textarea
     id: geometry
     attributes:
       label: Geometry file
-      description: Attach a STEP (preferred) or STL file. Zip it if GitHub rejects the extension.
+      description: Attach a STEP file, in millimetres. Zip it, because GitHub does not accept the .step extension directly. Mesh files (STL, 3MF) are not accepted.
     validations:
       required: true
   - type: input
