@@ -2,6 +2,25 @@
 
 One version number covers the whole repository: the schemas and the Text-to-Structure Design Challenge dataset. Each version is a release tag.
 
+## v0.56 (2026-12-30)
+
+Challenge:
+
+- Added the missing mounting surfaces as obstacles: the structure side of A15, A20, A39, A44 and A68, the component side of A68, and both sides of A29 and A46, which had no obstacles before. Designs that enter the new keep-outs no longer pass M4.
+- M4 now also forbids material in the space directly behind a mounting slab, within its outline. A slab marks where a mating surface is, not how deep the part behind it goes.
+- Each case folder has a `preview.png`, and the case table shows them.
+- New extra credit: a fabrication quote, a fabricated part, or a tested part. These are shown as self-reported and are not ranked.
+- Removed three duplicate solids from the A41 obstacles. The keep-out volume is unchanged.
+- New requirement M8, Installable: at least 1.5 D of thread engagement, and access for fasteners and tools.
+- Stress evaluation rule: stress within 0.15 × the hole diameter of a fixed hole face is excluded, with a maximum element size there.
+- Fastener holes are modeled as plain cylinders: a normal-fit clearance hole, or the nominal fastener diameter for a threaded hole.
+- Explained that a fastener location inside an obstacle (A55) is intended, so that the bracket conforms to a curved surface.
+
+Schema (structures):
+
+- Values that cannot be physical now fail validation, such as a zero `install_vector` or a negative mass. `fixed_fasteners` and `loading_interfaces` are required and cannot be empty.
+- The specification now says which side of a fastener location the bracket is on for each `mount_type`, and that `"MAC"` does not define a curve.
+
 ## v0.55 (2026-12-30)
 
 Challenge:

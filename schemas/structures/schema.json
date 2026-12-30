@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/nasa/T2S/v0.55/schemas/structures/schema.json",
+  "$id": "https://raw.githubusercontent.com/nasa/T2S/v0.56/schemas/structures/schema.json",
   "title": "Text-to-Structure design problem",
-  "description": "Version v0.55. Defines a structural design problem for a bracket: the fasteners that fix it, the components it carries, the keep-out volumes it must avoid, the material, the load factors, the design constraints and the optimization objective. See structure.md for the field-by-field specification.",
+  "description": "Version v0.56. Defines a structural design problem for a bracket: the fasteners that fix it, the components it carries, the keep-out volumes it must avoid, the material, the load factors, the design constraints and the optimization objective. See structure.md for the field-by-field specification.",
   "type": "object",
   "required": [
     "bracket_id",
@@ -15,7 +15,7 @@
       "title": "Schema Version",
       "type": "string",
       "pattern": "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$",
-      "description": "Version of this format that the file follows, for example \"0.55\". Optional but recommended, so that a reader knows which rules apply."
+      "description": "Version of this format that the file follows, for example \"0.56\". Optional but recommended, so that a reader knows which rules apply."
     },
     "bracket_id": {
       "title": "Bracket Id",
@@ -144,13 +144,16 @@
           "$ref": "#/$defs/Point3D"
         },
         "length (mm)": {
-          "$ref": "#/$defs/Millimeters"
+          "$ref": "#/$defs/Millimeters",
+          "exclusiveMinimum": 0
         },
         "width (mm)": {
-          "$ref": "#/$defs/Millimeters"
+          "$ref": "#/$defs/Millimeters",
+          "exclusiveMinimum": 0
         },
         "height (mm)": {
-          "$ref": "#/$defs/Millimeters"
+          "$ref": "#/$defs/Millimeters",
+          "exclusiveMinimum": 0
         },
         "rx": {
           "default": 0,
@@ -212,7 +215,8 @@
           "$ref": "#/$defs/Point3D"
         },
         "radius (mm)": {
-          "$ref": "#/$defs/Millimeters"
+          "$ref": "#/$defs/Millimeters",
+          "minimum": 0
         }
       },
       "required": [
@@ -252,16 +256,21 @@
           "title": "Property Reference"
         },
         "modulus_of_elasticity (MPa)": {
-          "type": "number"
+          "type": "number",
+          "exclusiveMinimum": 0
         },
         "poisson_ratio": {
-          "type": "number"
+          "type": "number",
+          "exclusiveMinimum": -1,
+          "exclusiveMaximum": 0.5
         },
         "density (kg/m^3)": {
-          "type": "number"
+          "type": "number",
+          "exclusiveMinimum": 0
         },
         "yield_strength (MPa)": {
-          "type": "number"
+          "type": "number",
+          "exclusiveMinimum": 0
         },
         "cte (1/K)": {
           "anyOf": [
@@ -397,14 +406,16 @@
           "default": "bolt"
         },
         "location (mm)": {
-          "$ref": "#/$defs/Point3D"
+          "$ref": "#/$defs/Point3D",
+          "description": "Point on the fastener axis where the preserve starts, normally on the mating face. May be inside an obstacle, which then trims the preserve."
         },
         "install_vector": {
           "$ref": "#/$defs/Vector3D",
           "description": "Direction in which the fastener is installed, running from the head toward the threaded end. Normalized on input, so only the direction is significant."
         },
         "mount_type": {
-          "$ref": "#/$defs/MountType"
+          "$ref": "#/$defs/MountType",
+          "description": "clearance: the bracket is on the head side of the location. threaded: the bracket is on the threaded side."
         },
         "bolt_spec": {
           "$ref": "#/$defs/BoltSpec"
@@ -438,7 +449,8 @@
             "$ref": "#/$defs/FastenerInput"
           },
           "title": "Fixed Fasteners",
-          "type": "array"
+          "type": "array",
+          "minItems": 1
         },
         "loading_interfaces": {
           "items": {
@@ -446,7 +458,8 @@
           },
           "title": "Loading Interfaces",
           "type": "array",
-          "description": "Components the bracket carries, each a point mass attached through its own fasteners."
+          "description": "Components the bracket carries, each a point mass attached through its own fasteners.",
+          "minItems": 1
         },
         "obstacles": {
           "default": [],
@@ -469,13 +482,18 @@
         }
       },
       "title": "GeometryInput",
-      "type": "object"
+      "type": "object",
+      "required": [
+        "fixed_fasteners",
+        "loading_interfaces"
+      ]
     },
     "LoadFactor": {
       "type": "number"
     },
     "MassKG": {
-      "type": "number"
+      "type": "number",
+      "exclusiveMinimum": 0
     },
     "Millimeters": {
       "type": "number"
@@ -591,7 +609,8 @@
             "$ref": "#/$defs/FastenerInput"
           },
           "title": "Load Fasteners",
-          "type": "array"
+          "type": "array",
+          "minItems": 1
         }
       },
       "required": [
@@ -652,7 +671,25 @@
         "z"
       ],
       "title": "Vector3D",
-      "type": "object"
+      "type": "object",
+      "not": {
+        "properties": {
+          "x": {
+            "const": 0
+          },
+          "y": {
+            "const": 0
+          },
+          "z": {
+            "const": 0
+          }
+        },
+        "required": [
+          "x",
+          "y",
+          "z"
+        ]
+      }
     }
   }
 }

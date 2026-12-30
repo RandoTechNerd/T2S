@@ -8,7 +8,7 @@
 
 **The Text-to-Spaceship vision:** a mission starts as written requirements, and Super Intelligence (SI) systems, working with computational design and analysis tools, turn those words into designs, analyses and documents, from a single part up to a whole spacecraft. The goal is to accelerate our understanding and exploration of the universe. To get there, Text-to-Spaceship aims to cut mission development time by more than an order of magnitude, give scientists and engineers new and enabling capabilities, and find designs that outperform what human intuition alone would reach.
 
-It grew out of Evolved Structures at NASA Goddard Space Flight Center, where generative design produces spacecraft brackets and optical benches in hours instead of weeks. Text-to-Structure takes the next step: plain-language requirements in, a manufacturable, analyzed part out. Text-to-Spaceship extends that from components to subsystems such as structures, circuits and optics, and on to complete missions.
+It grew out of Evolved Structures, which began at NASA Goddard Space Flight Center in January 2021 and uses generative design to produce spacecraft brackets and optical benches in hours instead of weeks. The idea of Text-to-Spaceship followed in March 2024. Text-to-Structure takes the next step: plain-language requirements in, a manufacturable, analyzed part out. Text-to-Spaceship extends that from components to subsystems such as structures, circuits and optics, and on to complete missions.
 
 For more on the Text-to-Spaceship vision: [YouTube: "Text To Spaceship: Accelerating Mission Development With AI at NASA", Ryan McClelland, CDFAM 2026](https://youtu.be/j_JOKHVwrJo)
 

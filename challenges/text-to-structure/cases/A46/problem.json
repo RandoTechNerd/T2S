@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.55",
+  "schema_version": "0.56",
   "bracket_id": "A46",
   "project_name": "",
   "project_desc": "",
@@ -201,6 +201,12 @@
           "y": 20.0,
           "z": 140.0
         }
+      }
+    ],
+    "obstacles": [
+      {
+        "type": "step",
+        "file": "obstacles.step"
       }
     ]
   },

@@ -1,6 +1,6 @@
 # Text-to-Structure Problem Format
 
-**Version:** v0.55
+**Version:** v0.56
 
 **Authors:** Ryan McClelland, NASA Goddard Space Flight Center; Matthew Vaerewyck, MRI Technologies; Michael Biskach, MRI Technologies; Nathan Wagenhoffer, Element 84
 
@@ -12,7 +12,7 @@ This JSON format defines a structural design problem for a bracket: the fastener
 
 ```json
 {
-  "schema_version": "0.55",
+  "schema_version": "0.56",
   "bracket_id": "EXAMPLE",
   "project_name": "",
   "project_desc": "",
@@ -110,9 +110,11 @@ The bolts that attach the bracket to its supporting structure. All of the loadin
 
 1. `type`: optional; `bolt` (default), `insert` or `screw`.
 2. `name`: a label for reference only.
-3. `location (mm)`: the x, y, z point where the fastener enters the material, on the mating face. The preserve extends from here into the bracket body, on the side implied by `mount_type`.
+3. `location (mm)`: the x, y, z point where the preserve starts, on the fastener axis. The preserve extends from here into the bracket body, on the side set by `mount_type`. The point is normally on the mating face. It may also be inside an obstacle: the obstacle then trims the preserve, and the trimmed surface is the mating face. This is how a bracket conforms to a curved surface.
 4. `install_vector`: the direction the fastener is installed, **from the head toward the threaded end**. It is normalized on input, so only the direction matters. `{"x": 0, "y": 0, "z": 1}` installs along +Z, with the head on the -Z side; `{"x": 1, "y": 1, "z": 0}` installs at 45 degrees in the XY plane.
-5. `mount_type`: `clearance` or `threaded`.
+5. `mount_type`: how the fastener passes through the bracket, which also sets the side of `location (mm)` the bracket is on:
+    - `clearance`: the fastener passes through a clearance hole in the bracket and threads into the mating part. The bracket is on the **head side**, opposite to `install_vector`.
+    - `threaded`: the fastener passes through the mating part and threads into the bracket. The bracket is on the **threaded side**, along `install_vector`.
 6. `bolt_spec`:
     - `size`: for example `M4`, `#6` or `1/4`.
     - `thread_pitch`: threads per inch for inch sizes, millimetres for metric sizes.
@@ -227,7 +229,7 @@ A named material leaves the property values to the tool that reads the file, so 
 `load_factors (g)` gives the quasi-static load factor along each axis, as a multiple of standard gravity (g = 9.80665 m/s²). Each axis takes a number or the string `"MAC"`:
 
 - A **number** is the load factor for that axis. It may be negative to act along the negative axis. `0` means a zero load factor and is not the same as `"MAC"`.
-- `"MAC"` means the value is derived from a Mass-Acceleration Curve for the total supported mass. Omitting an axis is the same as `"MAC"`.
+- `"MAC"` means the value is derived from a Mass-Acceleration Curve for the total supported mass. Omitting an axis is the same as `"MAC"`. This format does not define the curve, so two tools may derive different loads. Give numbers when results must be comparable across tools.
 
 Because the factors are already multiples of g, do not enter an acceleration in m/s²: `9.81` means 9.81 g, not 1 g.
 
@@ -271,7 +273,7 @@ jsonschema.validate(instance=problem, schema=schema)
 # Silent if valid
 ```
 
-Small value objects (`Point3D`, `Vector3D`, `ConePoint`, `BoltSpec`, the custom material) and `design_constraints` are **strict**: they reject unknown keys, so a typo such as `lenght` fails validation instead of being ignored. The other containers (the problem itself, geometry, fasteners, loading interfaces, obstacles) stay open, so a tool can add fields without breaking other readers.
+Small value objects (`Point3D`, `Vector3D`, `ConePoint`, `BoltSpec`, the custom material) and `design_constraints` are **strict**: they reject unknown keys, so a typo such as `lenght` fails validation instead of being ignored. Values that cannot be physical also fail: a zero `install_vector`, a mass, modulus, density, yield strength or box dimension that is not above zero, a negative cone radius, a Poisson's ratio outside -1 to 0.5, or a problem with no fixed fasteners or no loading interfaces. The other containers (the problem itself, geometry, fasteners, loading interfaces, obstacles) stay open, so a tool can add fields without breaking other readers.
 
 ## 5. Versions
 
