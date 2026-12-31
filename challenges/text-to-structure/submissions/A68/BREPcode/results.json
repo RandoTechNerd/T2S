@@ -1,0 +1,14 @@
+{
+  "case": "A68",
+  "dataset_version": "v0.56",
+  "team": "BREPcode: RandoTechNerd",
+  "geometry_file": "design.step",
+  "mass (kg)": 0.10433,
+  "first_natural_frequency (Hz)": null,
+  "max_von_mises (MPa)": {"x": 14, "y": 5, "z": 15},
+  "max_von_mises_note": "beam-element sizing model, not the solid-element convention; see README",
+  "manufacturing_method": "additive manufacturing (laser powder bed fusion), holes drilled and tapped after",
+  "method_category": "human in the loop",
+  "tool_or_model": "BREPcode (code-CAD) driven by Claude through its MCP bridge; CalculiX 2.21 beam model for sizing",
+  "verified": false
+}
