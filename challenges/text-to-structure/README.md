@@ -49,7 +49,7 @@ Miss any one of these and the design does not pass.
 | M3 | **Mass:** mass ≤ `design_constraints.max_mass (kg)`, if the case has one. |
 | M4 | **Keep-outs:** no material inside the obstacles in `obstacles.step`, or in the space directly behind a mounting slab (see [Obstacles](#obstacles)). |
 | M5 | **Interfaces:** connects every fixed fastener and every loading-interface fastener in the JSON. |
-| M6 | **Material:** uses the material given in the JSON. |
+| M6 | **Material:** analyze with the material values given in the JSON. If your manufacturing method needs a different alloy, name one of the same base metal with published typical yield strength and modulus of at least 90% of those values. For example, A6061-RAM2 for printed 6061-T6. The design must also meet M1 and M2 with that alloy's published typical values, if they are lower than the case values. |
 | M7 | **Manufacturable:** can be built by the method you name (for example 3-axis milling, 5-axis milling, additive manufacturing, casting). |
 | M8 | **Installable:** every fastener can be installed. A threaded hole has at least 1.5 D of full thread, where D is the nominal fastener diameter, measured from where the fastener enters the bracket material. A clearance hole has a flat seat for the fastener head or washer, and a straight path for the fastener and its tool that the bracket itself does not block. Any assembly order is allowed. |
 
@@ -86,7 +86,7 @@ So that results are comparable across entries, use these conventions.
 
 - **Units:** millimetres, kilograms, and g for load factors, as named in the JSON keys. Every `obstacles.step` is in millimetres, in the same coordinate frame as the JSON.
 - **Fixed interface:** the cylindrical faces of every `fixed_fasteners` hole are fixed in all degrees of freedom. The same boundary condition applies to the static and the modal analysis.
-- **Fastener holes:** model every hole as a plain cylinder along the fastener axis: a normal-fit clearance hole, or the nominal fastener diameter for a threaded hole. Do not model threads.
+- **Fastener holes:** model every hole as a plain cylinder along the fastener axis: a close-fit or normal-fit clearance hole, or the tap-drill diameter for a threaded hole (preferred; anything up to the nominal fastener diameter is accepted). Do not model threads.
 - **Supported loads:** each loading interface is a point mass `load_mass (kg)` at `load_location (mm)`, connected to the hole faces of its `load_fasteners` by a load-distributing connection that adds no stiffness: an **RBE3** in Nastran or OptiStruct, a distributing coupling in Abaqus or CalculiX, or a deformable remote point in Ansys. **Do not use a rigid connection** (RBE2, kinematic coupling, rigid remote point), which ties the fasteners together and artificially stiffens the bracket. The same connection applies to the static and the modal analysis.
 - **Load cases:** three separate static load cases, one per axis. Case x applies each component mass × the x load factor along x, and likewise for y and z. M1 must pass in all three. A load case whose factor is 0 is skipped. The load factors also act on the bracket's own mass. Use g = 9.80665 m/s².
 - **Modal analysis:** the same fixed hole faces and load connections, with the point masses included.
@@ -122,7 +122,7 @@ Each `problem.json` follows the [Text-to-Structure problem format](../../schemas
 | `bracket_id` | Case ID, matching the folder name. |
 | `project_name`, `project_desc` | Intentionally blank. |
 | `geometry.obstacles` | Names `obstacles.step` in every case. |
-| `material` | A custom material with typical property values. M6 requires this material. |
+| `material` | A custom material with typical property values. Use these values in every analysis; see M6 for methods that need a different alloy. |
 | `design_constraints` | The must-have limits for M1 to M3. `manufacturing_method` is `any` in every case: use any method you can name and justify (M7). |
 | `optimization_criteria` | The Goal. |
 | `additional_notes` | Background, not requirements. "Originally designed for CNC machining" records the design intent of the source part; it does not mean the part was built, and it is not a constraint. |
@@ -166,7 +166,7 @@ The form asks for:
 
 | Field | Required |
 | :--- | :---: |
-| Case ID and dataset version (for example `A10`, `v0.56`) | ✅ |
+| Case ID and dataset version (for example `A10`, `v0.57`) | ✅ |
 | Geometry file (STEP) | ✅ |
 | Mass (kg) | ✅ |
 | First natural frequency (Hz) | ✅ |
@@ -180,7 +180,7 @@ The form asks for:
 | Prompt, number of attempts, amount of human editing, time or cost | SI entries |
 | Extra-credit claims, with evidence | optional |
 
-Experienced users can open a pull request instead, adding `challenges/text-to-structure/submissions/<case>/<team>/` with your files and a `results.json` in the format shown in [`submissions/README.md`](submissions/README.md).
+Submissions by pull request are not accepted. We add the files to `challenges/text-to-structure/submissions/<case>/<team>/` after verification.
 
 Questions: open a new issue using the **Question** form.
 
@@ -210,6 +210,9 @@ Frequency and stress are our verified numbers under the current analysis rules.
 | :--- | :--- | ---: | :--- | ---: | ---: | ---: | :--- | :--- |
 | A15 | `maximize_stiffness` | 1 | [NASA: Sam Kweskin](submissions/A15/NASA-Sam-Kweskin/verification.md) | 0.1991 | 184.5 | 21.3 | Human in the loop | v0.54 |
 | A36 | `maximize_stiffness` | 1 | [NASA: Sam Kweskin](submissions/A36/NASA-Sam-Kweskin/verification.md) | 0.1398 | 346.5 | 143.0 | Human in the loop | v0.54 |
+| A65 | `minimize_mass` | 1 | [BREPcode: RandoTechNerd](submissions/A65/BREPcode/verification.md) | 0.0312 | 105.7 | 13.1 | Human in the loop | v0.56 |
+| A66 | `minimize_mass` | 1 | [BREPcode: RandoTechNerd](submissions/A66/BREPcode/verification.md) | 0.0215 | 109.2 | 18.4 | Human in the loop | v0.56 |
+| A67 | `minimize_mass` | 1 | [BREPcode: RandoTechNerd](submissions/A67/BREPcode/verification.md) | 0.0491 | 105.6 | 13.4 | Human in the loop | v0.56 |
 
 ---
 
