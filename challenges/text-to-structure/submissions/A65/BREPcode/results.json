@@ -1,0 +1,13 @@
+{
+  "case": "A65",
+  "dataset_version": "v0.56",
+  "team": "BREPcode: RandoTechNerd",
+  "geometry_file": "design.step",
+  "mass (kg)": 0.03119,
+  "first_natural_frequency (Hz)": 105.6,
+  "max_von_mises (MPa)": {"x": 11.8, "y": 14.3, "z": 12.6},
+  "manufacturing_method": "additive manufacturing (laser powder bed fusion), holes drilled and tapped after",
+  "method_category": "human in the loop",
+  "tool_or_model": "BREPcode (code-CAD, exact B-rep kernel) driven by Claude through its MCP bridge; gmsh 4.12 + CalculiX 2.21 for the check",
+  "verified": false
+}
