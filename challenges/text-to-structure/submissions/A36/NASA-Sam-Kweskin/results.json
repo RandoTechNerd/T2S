@@ -1,0 +1,17 @@
+{
+  "case": "A36",
+  "dataset_version": "v0.54",
+  "team": "NASA: Sam Kweskin",
+  "geometry_file": "A36_bracket.step",
+  "mass (kg)": 0.1398,
+  "first_natural_frequency (Hz)": 346.5,
+  "max_von_mises (MPa)": {
+    "x": 70.6,
+    "y": 143.0,
+    "z": 58.0
+  },
+  "manufacturing_method": "5-axis milling",
+  "method_category": "human in the loop",
+  "tool_or_model": "Claude Opus 5.6 in Claude Code, with build123d and CalculiX",
+  "verified": true
+}

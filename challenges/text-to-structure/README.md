@@ -204,7 +204,12 @@ It meets or exceeds the NASA-STD-5001B minimums for metallic structures (Table 1
 
 ## Leaderboard
 
-_No verified submissions yet. Be the first._
+Frequency and stress are our verified numbers under the current analysis rules.
+
+| Case | Objective | Rank | Team | Mass (kg) | First mode (Hz) | Max von Mises (MPa) | Method | Verified against |
+| :--- | :--- | ---: | :--- | ---: | ---: | ---: | :--- | :--- |
+| A15 | `maximize_stiffness` | 1 | [NASA: Sam Kweskin](submissions/A15/NASA-Sam-Kweskin/verification.md) | 0.1991 | 184.5 | 21.3 | Human in the loop | v0.54 |
+| A36 | `maximize_stiffness` | 1 | [NASA: Sam Kweskin](submissions/A36/NASA-Sam-Kweskin/verification.md) | 0.1398 | 346.5 | 143.0 | Human in the loop | v0.54 |
 
 ---
 
